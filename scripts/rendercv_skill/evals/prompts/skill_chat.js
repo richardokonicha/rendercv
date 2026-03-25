@@ -1,6 +1,9 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -24,4 +27,4 @@ export default function (context) {
     { role: "system", content: skillContent },
     { role: "user", content: context.vars.query },
   ];
-}
+};
